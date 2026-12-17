@@ -1,0 +1,19 @@
+<div class="wrapper">
+  <div>
+    <igx-tree class="tree-root">
+      @for (type of data; track type.Name) {
+        <igx-tree-node [expanded]="true">
+          {{ type.Name }}
+          @for (value of type.Children; track value.Name) {
+            <igx-tree-node>
+              <a igxTreeNodeLink [routerLink]="value.Url">{{ value.Name }}</a>
+            </igx-tree-node>
+          }
+        </igx-tree-node>
+      }
+    </igx-tree>
+  </div>
+  <div class="main">
+    <router-outlet></router-outlet>
+  </div>
+</div>
